@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment and private files
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Windows and Mac system files
+.DS_Store
+Thumbs.db
+
+# Vercel folder
+.vercel/
+
+# Editor settings
+.vscode/
