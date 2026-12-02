@@ -378,3 +378,109 @@ th {
 .topbar {
   background: rgba(255, 255, 255, 0.6);
 }
+
+/* ---------- Page slide animation ---------- */
+#page-dashboard.slide-from-right,
+#page-products.slide-from-right {
+  animation: slideFromRight 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-dashboard.slide-from-left,
+#page-products.slide-from-left {
+  animation: slideFromLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Items inside the page appear one after another */
+.slide-from-right > *,
+.slide-from-left > * {
+  animation: riseIn 0.5s ease both;
+}
+
+.slide-from-right > *:nth-child(2),
+.slide-from-left > *:nth-child(2) { animation-delay: 0.08s; }
+
+.slide-from-right > *:nth-child(3),
+.slide-from-left > *:nth-child(3) { animation-delay: 0.16s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Page title slides in */
+.title-change {
+  animation: titleIn 0.4s ease;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Keep the sideways slide from showing a scrollbar */
+.content {
+  overflow-x: hidden;
+}
+
+/* ---------- Page slide animation ---------- */
+#page-dashboard.slide-from-right,
+#page-products.slide-from-right {
+  animation: slideFromRight 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-dashboard.slide-from-left,
+#page-products.slide-from-left {
+  animation: slideFromLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Items inside the page appear one after another */
+.slide-from-right > *,
+.slide-from-left > * {
+  animation: riseIn 0.5s ease both;
+}
+
+.slide-from-right > *:nth-child(2),
+.slide-from-left > *:nth-child(2) { animation-delay: 0.08s; }
+
+.slide-from-right > *:nth-child(3),
+.slide-from-left > *:nth-child(3) { animation-delay: 0.16s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Page title slides in */
+.title-change {
+  animation: titleIn 0.4s ease;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Keep the sideways slide from showing a scrollbar */
+.content {
+  overflow-x: hidden;
+}

@@ -101,26 +101,42 @@ function closeSidebar() {
 document.getElementById("menu-btn").addEventListener("click", openSidebar);
 overlay.addEventListener("click", closeSidebar);
 
-// ---------- Switching pages ----------
+// ---------- Switching pages (with slide animation) ----------
+
+// Remember which page is open (used for the slide direction)
+let currentPage = "dashboard";
+
 function showPage(page) {
-  if (page === "dashboard") {
-    pageDashboard.classList.remove("hidden");
-    pageProducts.classList.add("hidden");
-    navDashboard.classList.add("active");
-    navProducts.classList.remove("active");
-    quickAddBtn.classList.remove("hidden");
-    pageTitle.textContent = "Dashboard";
-    pageSubtitle.textContent = "Overview of your inventory";
-  } else {
-    pageDashboard.classList.add("hidden");
-    pageProducts.classList.remove("hidden");
-    navDashboard.classList.remove("active");
-    navProducts.classList.add("active");
-    quickAddBtn.classList.add("hidden");
-    pageTitle.textContent = "Products";
-    pageSubtitle.textContent = "Add, edit, search, and manage your products";
-  }
   closeSidebar();
+  if (page === currentPage) return;
+
+  // Products slides in from the right, Dashboard slides in from the left
+  const goingForward = page === "products";
+  const incoming = goingForward ? pageProducts : pageDashboard;
+  const outgoing = goingForward ? pageDashboard : pageProducts;
+
+  outgoing.classList.add("hidden");
+  incoming.classList.remove("hidden");
+  incoming.classList.remove("slide-from-right", "slide-from-left");
+  void incoming.offsetWidth; // restarts the animation
+  incoming.classList.add(goingForward ? "slide-from-right" : "slide-from-left");
+
+  navDashboard.classList.toggle("active", !goingForward);
+  navProducts.classList.toggle("active", goingForward);
+  quickAddBtn.classList.toggle("hidden", goingForward);
+
+  pageTitle.textContent = goingForward ? "Products" : "Dashboard";
+  pageSubtitle.textContent = goingForward
+    ? "Add, edit, search, and manage your products"
+    : "Overview of your inventory";
+
+  // Small animation for the title
+  const titleBox = pageTitle.parentElement;
+  titleBox.classList.remove("title-change");
+  void titleBox.offsetWidth;
+  titleBox.classList.add("title-change");
+
+  currentPage = page;
   window.scrollTo(0, 0);
 }
 
