@@ -536,3 +536,121 @@ document.getElementById("today").textContent = new Date().toLocaleDateString("en
 });
 refreshIcons();
 loadProducts();
+
+// ---------- Particle network background ----------
+(function () {
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const LINK_DISTANCE = 150;   // how close dots must be to connect
+  const MOUSE_DISTANCE = 200;  // how close the mouse must be to pull dots
+  let particles = [];
+  let width = 0;
+  let height = 0;
+  const mouse = { x: null, y: null };
+
+  function resize() {
+    const ratio = window.devicePixelRatio || 1;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const count = Math.min(130, Math.floor((width * height) / 12000));
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        size: Math.random() * 2 + 1.5,
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(function (p) {
+      // Gently pull dots toward the mouse
+      if (mouse.x !== null && !reduceMotion) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < MOUSE_DISTANCE && d > 1) {
+          p.vx += (dx / d) * 0.02;
+          p.vy += (dy / d) * 0.02;
+        }
+      }
+
+      // Limit the speed so dots do not fly away
+      const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+      if (speed > 1.2) {
+        p.vx = (p.vx / speed) * 1.2;
+        p.vy = (p.vy / speed) * 1.2;
+      }
+
+      if (!reduceMotion) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(37, 99, 235, 0.9)";
+      ctx.fill();
+    });
+
+    // Lines between close dots
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DISTANCE) {
+          ctx.strokeStyle = "rgba(37, 99, 235," + (0.5 * (1 - dist / LINK_DISTANCE)) + ")";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+
+      // Purple lines from the mouse to nearby dots
+      if (mouse.x !== null) {
+        const mx = particles[i].x - mouse.x;
+        const my = particles[i].y - mouse.y;
+        const md = Math.sqrt(mx * mx + my * my);
+        if (md < MOUSE_DISTANCE) {
+          ctx.strokeStyle = "rgba(124, 58, 237," + (0.7 * (1 - md / MOUSE_DISTANCE)) + ")";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  document.addEventListener("mouseleave", function () {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  resize();
+  draw();
+})();
